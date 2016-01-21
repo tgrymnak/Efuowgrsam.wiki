@@ -27,6 +27,13 @@ public class UserService: GenericService<User, UserModel>
           AutoMapper.Mapper.CreateMap<User, UserModel>();
           AutoMapper.Mapper.CreateMap<UserModel, User>();
      }
+
+     // Add your own method
+     public UserModel GetByName(string name)
+     {
+          var item = GetRepo<User>().Get(u => u.Name == name).FirstOrDefault();
+          return AutoMapper.Mapper.Map<UserModel>(item);
+     }
 }
 ```
 ##### 4. Instantiate your service and you will be able to use CRUD to operate with your entity.

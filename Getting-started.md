@@ -19,6 +19,14 @@ public class UserModel
 public class UserService: GenericService<User, UserModel>
 {
      public UserService(DbContext context) : base(context) { }
+
+     // You can override your mappings here
+     protected override void ConfigureAutoMappings()
+     {
+          // This is configured by default
+          AutoMapper.Mapper.CreateMap<User, UserModel>();
+          AutoMapper.Mapper.CreateMap<UserModel, User>();
+     }
 }
 ```
 ##### 4. Instantiate your service and you will be able to use CRUD to operate with your entity.

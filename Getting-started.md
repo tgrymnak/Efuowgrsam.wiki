@@ -22,3 +22,4 @@ public class UserService: GenericService<User, UserModel>
 }
 ```
 ##### 4. Instantiate your service and you will be able to use CRUD to operate with your entity.
+To be continued...
